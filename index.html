@@ -972,6 +972,23 @@
         return items.find(x => x.id === activeId && x.type === 'list');
       }
 
+      // Commit the text currently being typed before leaving the list editor.
+      // Previously this field was only committed by Enter or the add button,
+      // so Back/Save could leave an empty list and discard the user's last item.
+      function saveActiveListDraft() {
+        const list = getActiveList();
+        if (!list) return;
+        list.title = listTitleInput.value.trim();
+        if (!Array.isArray(list.items)) list.items = [];
+        const pendingText = newTodoInput.value.trim();
+        if (pendingText) {
+          list.items.push({ id: uid(), text: pendingText, done: false });
+          newTodoInput.value = '';
+          autoGrow(newTodoInput, 32);
+        }
+        saveState(items);
+      }
+
       function saveActiveNoteDraft() {
         const record = items.find(x => x.id === activeId && x.type === 'note');
         if (!record) return;
@@ -1093,12 +1110,7 @@
         if (activeType === 'note') {
           saveActiveNoteDraft();
         } else {
-          const list = getActiveList();
-          if (list) {
-            list.title = listTitleInput.value.trim();
-            if (!Array.isArray(list.items)) list.items = [];
-            saveState(items);
-          }
+          saveActiveListDraft();
         }
         isNewDraft = false;
         showFridge();
@@ -1114,9 +1126,9 @@
             record.underline = draftFormat.underline;
             record.images = [...draftImages];
           } else {
-            record.title = listTitleInput.value.trim();
+            saveActiveListDraft();
           }
-          saveState(items);
+          if (record.type === 'note') saveState(items);
         }
         isNewDraft = false;
         showFridge();
@@ -1218,11 +1230,7 @@
         if (activeType === 'note') {
           saveActiveNoteDraft();
         } else {
-          const list = getActiveList();
-          if (list) {
-            list.title = listTitleInput.value.trim();
-            saveState(items);
-          }
+          saveActiveListDraft();
         }
         isNewDraft = false;
         showFridge();
