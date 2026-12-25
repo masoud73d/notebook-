@@ -687,11 +687,29 @@
         }
       }
 
+      let storageWarningVisible = false;
+      function showStorageWarning() {
+        if (storageWarningVisible || !document.body) return;
+        storageWarningVisible = true;
+        const notice = document.createElement('div');
+        notice.textContent = 'ذخیره‌سازی انجام نشد؛ فضای ذخیره‌سازی گوشی را بررسی کنید.';
+        notice.setAttribute('role', 'alert');
+        notice.style.cssText = 'position:fixed;right:12px;left:12px;bottom:18px;z-index:9999;padding:12px 14px;border-radius:12px;background:#7f1d1d;color:#fff;text-align:center;font:500 13px Vazirmatn, sans-serif;box-shadow:0 6px 20px #0004';
+        document.body.appendChild(notice);
+        window.setTimeout(() => {
+          notice.remove();
+          storageWarningVisible = false;
+        }, 5000);
+      }
+
       function saveState(items) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch {
-          // Ignore quota errors so editing remains responsive
+          return true;
+        } catch (error) {
+          console.error('Notebook storage save failed:', error);
+          showStorageWarning();
+          return false;
         }
       }
 
@@ -1191,6 +1209,7 @@
       noteTextarea.addEventListener('compositionend', () => {
         autoGrow(noteTextarea, 320);
         keepOrigin(noteTextarea);
+        saveActiveNoteDraft();
       });
 
       listTitleInput.addEventListener('input', () => {
@@ -1217,6 +1236,11 @@
       newTodoInput.addEventListener('compositionend', () => {
         autoGrow(newTodoInput, 32);
         keepOrigin(newTodoInput);
+        const list = getActiveList();
+        if (list) {
+          list.draftText = newTodoInput.value;
+          saveState(items);
+        }
       });
       newTodoInput.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
@@ -1231,6 +1255,17 @@
         if (!notebookView.classList.contains('hidden')) {
           renderSpiralRings();
           if (!notesSection.classList.contains('hidden')) autoGrow(noteTextarea, 320);
+        }
+      });
+
+      // Last-chance persistence when the WebView/page is backgrounded or closed.
+      // Draft fields are already saved during input; this commits the active editor state too.
+      window.addEventListener('pagehide', () => {
+        if (!notebookView.classList.contains('hidden')) {
+          if (activeType === 'note') saveActiveNoteDraft();
+          else saveActiveListDraft();
+        } else {
+          saveState(items);
         }
       });
 
