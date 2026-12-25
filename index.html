@@ -915,7 +915,7 @@
 
           // Open the whole pinned paper with a tap; keep its action buttons independent.
           card.addEventListener('click', event => {
-            if (event.target.closest('button')) return;
+            if (event.target.closest('button, .todo-row')) return;
             if (item.type === 'note') openNoteEditor(item.id, false);
             else openListEditor(item.id, false);
           });
