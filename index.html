@@ -1,0 +1,1263 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --kraft: #c8ad8b;
+      --paper: #fcfbf8;
+      --line-color: #d1d5db;
+      --line-header: #a8a29e;
+      --ink: #27272a;
+      --line-height: 32px;
+      --spiral-gutter: 34px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      min-height: 100dvh;
+      background: #14171c;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 430px;
+      min-width: 0;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      background: #e2e6eb;
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.32);
+      overflow-x: hidden;
+    }
+
+    /* ================= VIEW 1: SEAMLESS SINGLE-DOOR REFRIGERATOR ================= */
+    .fridge-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 10px 10px 0;
+      background: linear-gradient(180deg, #b8c0c9 0%, #c6cdd5 100%);
+      overflow-x: hidden;
+    }
+
+    .fridge-view.hidden {
+      display: none !important;
+    }
+
+    .single-fridge-door {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      width: 100%;
+      min-height: calc(100dvh - 10px);
+      border-radius: 26px 26px 0 0;
+      background:
+        linear-gradient(
+          98deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.58) 18%,
+          rgba(255, 255, 255, 0.16) 34%,
+          rgba(255, 255, 255, 0) 56%,
+          rgba(255, 255, 255, 0.25) 78%,
+          rgba(255, 255, 255, 0) 100%
+        ),
+        linear-gradient(
+          90deg,
+          #d7dde4 0%,
+          #f2f5f8 14%,
+          #f9fafb 48%,
+          #eef2f6 84%,
+          #cfd6de 100%
+        );
+      box-shadow:
+        0 -2px 10px rgba(0, 0, 0, 0.14),
+        0 10px 28px rgba(0, 0, 0, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 3px 0 8px rgba(255, 255, 255, 0.8),
+        inset -4px 0 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .single-fridge-door::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.06) 0px,
+        rgba(255, 255, 255, 0.06) 1px,
+        rgba(0, 0, 0, 0.012) 1px,
+        rgba(0, 0, 0, 0.012) 2px
+      );
+      opacity: 0.7;
+    }
+
+    .fridge-handle {
+      position: fixed;
+      left: max(22px, calc(50% - 196px));
+      top: 96px;
+      height: 290px;
+      width: 15px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #9aa3ae 0%,
+        #f8fafc 28%,
+        #dce2e9 58%,
+        #7f8996 100%
+      );
+      box-shadow:
+        7px 10px 18px rgba(15, 23, 42, 0.24),
+        2px 3px 6px rgba(15, 23, 42, 0.16),
+        inset 1px 0 2px rgba(255, 255, 255, 0.9);
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .fridge-handle::before,
+    .fridge-handle::after {
+      content: '';
+      position: absolute;
+      left: -10px;
+      width: 14px;
+      height: 15px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 55%, #64748b 100%);
+      box-shadow:
+        0 3px 6px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .fridge-handle::before { top: 22px; }
+    .fridge-handle::after { bottom: 22px; }
+
+    .fridge-board {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      width: 100%;
+      flex: 1;
+      padding: 24px 18px 104px 66px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      z-index: 2;
+    }
+
+    .pin-card {
+      position: relative;
+      width: 100%;
+      min-height: 120px;
+      border-radius: 4px 4px 10px 4px;
+      padding: 22px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      box-shadow:
+        0 10px 20px -8px rgba(0, 0, 0, 0.24),
+        0 3px 6px rgba(0, 0, 0, 0.09),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.03);
+      overflow-x: hidden;
+    }
+
+    .pin-magnet {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      box-shadow:
+        0 4px 7px rgba(0, 0, 0, 0.32),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    .pin-magnet::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      width: 6px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .tone-yellow { background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%); }
+    .tone-pink   { background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%); }
+    .tone-blue   { background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%); }
+    .tone-green  { background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%); }
+    .tone-cream  { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); }
+    .tone-violet { background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%); }
+
+    .mag-red    { background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 70%, #991b1b); }
+    .mag-blue   { background: radial-gradient(circle at 35% 30%, #60a5fa, #2563eb 70%, #1e40af); }
+    .mag-green  { background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 70%, #166534); }
+    .mag-amber  { background: radial-gradient(circle at 35% 30%, #fbbf24, #d97706 70%, #92400e); }
+    .mag-purple { background: radial-gradient(circle at 35% 30%, #c084fc, #9333ea 70%, #6b21a8); }
+    .mag-slate  { background: radial-gradient(circle at 35% 30%, #94a3b8, #475569 70%, #1e293b); }
+
+    .fridge-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 406px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .fridge-dock.hidden {
+      display: none !important;
+    }
+
+    /* ================= VIEW 2: SPIRAL LINED NOTEBOOK ================= */
+    .editor-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #eceff3 0%, #e1e5eb 100%);
+      padding: 10px 8px 18px;
+    }
+
+    .editor-view.hidden {
+      display: none !important;
+    }
+
+    .notebook-frame {
+      display: block;
+      position: relative;
+      width: 100%;
+      flex: 1;
+      overflow-x: hidden;
+      background: var(--kraft);
+      border-radius: 4px 10px 10px 4px;
+      padding: 4px 7px 6px 0;
+      box-shadow:
+        0 16px 30px -12px rgba(0, 0, 0, 0.24),
+        0 4px 10px rgba(0, 0, 0, 0.1),
+        inset -2px 0 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .spiral-column {
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      left: 0;
+      width: var(--spiral-gutter);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .spiral-unit {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .spiral-hole {
+      position: absolute;
+      right: 3px;
+      width: 8px;
+      height: 8px;
+      background: #2f2a24;
+      border-radius: 2px;
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .spiral-wire {
+      position: absolute;
+      left: -6px;
+      width: 31px;
+      height: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wire-strand {
+      display: block;
+      width: 100%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        #f1dfa8 0%,
+        #c9a052 38%,
+        #8a6523 78%,
+        #e7cf8e 100%
+      );
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+    }
+
+    .notebook-paper {
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: calc(100dvh - 76px);
+      overflow-x: hidden;
+      background-color: var(--paper);
+      border-radius: 2px 5px 5px 2px;
+      padding: 12px 12px 20px 44px;
+      box-shadow:
+        inset 8px 0 14px -10px rgba(0, 0, 0, 0.1),
+        -2px 0 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .format-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0 6px;
+      border-bottom: 1px solid var(--line-color);
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 32px;
+      border-radius: 7px;
+      background: transparent;
+      color: #44403c;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: #efede8;
+      color: #1c1917;
+    }
+
+    .tool-btn.active {
+      background: #27272a;
+      color: #ffffff;
+    }
+
+    .note-title-input {
+      display: block;
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid var(--line-header);
+      background: transparent;
+      outline: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      height: var(--line-height);
+      line-height: var(--line-height);
+      padding: 0 2px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .lined-paper-area {
+      display: block;
+      width: 100%;
+      min-height: calc(var(--line-height) * 14);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        #d1d5db 31px,
+        #d1d5db 32px
+      );
+      background-size: 100% 32px;
+      background-attachment: local;
+      padding-bottom: 18px;
+    }
+
+    #noteTextarea {
+      display: block;
+      width: 100%;
+      min-height: calc(var(--line-height) * 10);
+      border: none;
+      outline: none;
+      background: transparent;
+      resize: none;
+      overflow: hidden;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 32px;
+      color: var(--ink);
+      direction: rtl;
+      text-align: right;
+      padding: 0 2px;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: auto;
+    }
+
+    #noteTextarea.fmt-bold { font-weight: 700; }
+    #noteTextarea.fmt-italic { font-style: italic; }
+    #noteTextarea.fmt-underline { text-decoration: underline; }
+
+    .note-images-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .img-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      line-height: 0;
+    }
+
+    .img-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e7e5e4;
+    }
+
+    .img-remove-btn {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.8);
+      color: #fff;
+      font-size: 15px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+    }
+
+    .paper-footer-line {
+      border-top: 1.5px solid var(--line-header);
+      margin-top: 12px;
+    }
+
+    /* ================= CHECKLIST MODE ================= */
+    .ruled-lines {
+      display: block;
+      width: 100%;
+      min-height: 420px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        #d1d5db 31px,
+        #d1d5db 32px
+      );
+      background-size: 100% 32px;
+      background-attachment: local;
+      line-height: 32px;
+    }
+
+    .todo-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      direction: rtl;
+      width: 100%;
+      min-height: var(--line-height);
+      border-bottom: 1px solid var(--line-color);
+    }
+
+    .todo-checkbox {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 6px;
+      border: 1.8px solid #6b7280;
+      border-radius: 4px;
+      background: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    .todo-row.done .todo-checkbox {
+      background: #4b5563;
+      border-color: #4b5563;
+      color: #ffffff;
+    }
+
+    .todo-textarea {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      resize: none;
+      overflow: hidden;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 32px;
+      min-height: 32px;
+      color: var(--ink);
+      padding: 0;
+      margin: 0;
+      direction: rtl;
+      text-align: right;
+      white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: auto;
+    }
+
+    .todo-row.done .todo-textarea {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      color: #6b7280;
+    }
+
+    .todo-action-btn {
+      flex-shrink: 0;
+      width: 26px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #78716c;
+      font-size: 18px;
+      line-height: 1;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .todo-action-btn:hover {
+      color: #dc2626;
+    }
+
+    .pin-task-box {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      border: 1.6px solid #57534e;
+      background: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 1px;
+      padding: 0;
+    }
+
+    .pin-task-box.checked {
+      background: #4b5563;
+      border-color: #4b5563;
+      color: #ffffff;
+    }
+
+    .pin-task-text {
+      flex: 1;
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      word-break: normal;
+      line-break: auto;
+    }
+
+    .pin-task-text.done {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- VIEW 1: SINGLE-DOOR SEAMLESS REFRIGERATOR -->
+    <div id="fridgeView" class="fridge-view">
+      <section class="single-fridge-door">
+        <div class="fridge-handle" aria-hidden="true"></div>
+        <main id="fridgeBoard" class="fridge-board"></main>
+      </section>
+
+      <nav id="fridgeDock" class="fridge-dock">
+        <button id="createListBtn" type="button"
+          class="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-stone-100 text-stone-800 border border-stone-300 text-sm font-medium whitespace-nowrap hover:bg-stone-200 active:scale-95 transition">
+          + ایجاد لیست
+        </button>
+        <button id="createNoteBtn" type="button"
+          class="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-stone-800 text-white text-sm font-medium whitespace-nowrap shadow-sm hover:bg-stone-700 active:scale-95 transition">
+          + ایجاد یادداشت
+        </button>
+      </nav>
+    </div>
+
+    <!-- VIEW 2: SPIRAL LINED NOTEBOOK -->
+    <div id="notebookView" class="editor-view hidden">
+      <div class="w-full mb-2 flex items-center justify-between gap-2">
+        <button id="saveAndBackBtn" type="button"
+          class="inline-flex items-center gap-1 px-3.5 h-9 rounded-xl bg-stone-800 text-white text-xs font-medium whitespace-nowrap shadow-sm active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>ذخیره</span>
+        </button>
+
+        <button id="backToFridgeBtn" type="button"
+          class="inline-flex items-center gap-1 px-3 h-9 rounded-xl bg-white border border-stone-300 text-stone-700 text-xs font-medium whitespace-nowrap shadow-sm active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+          <span>بازگشت</span>
+        </button>
+      </div>
+
+      <div class="notebook-frame">
+        <div id="spiralColumn" class="spiral-column" aria-hidden="true"></div>
+
+        <div class="notebook-paper">
+          <!-- NOTE MODE -->
+          <section id="notesSection">
+            <div class="format-toolbar">
+              <button type="button" id="btnBold" class="tool-btn font-bold text-sm" title="B">B</button>
+              <button type="button" id="btnItalic" class="tool-btn italic font-serif text-sm" title="I">I</button>
+              <button type="button" id="btnUnderline" class="tool-btn underline text-sm" title="U">U</button>
+              <button type="button" id="btnClearFmt" class="tool-btn" title="Clear">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path>
+                  <path d="M22 21H7"></path>
+                </svg>
+              </button>
+              <span class="w-px h-5 bg-stone-300 mx-0.5"></span>
+              <button type="button" id="addImageBtn" class="tool-btn" title="+">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </button>
+              <input id="imageInput" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <input
+              id="noteTitle"
+              type="text"
+              class="note-title-input"
+              autocomplete="off"
+            />
+
+            <div class="lined-paper-area">
+              <textarea
+                id="noteTextarea"
+                wrap="soft"
+                dir="rtl"
+                rows="10"
+              ></textarea>
+              <div id="noteImagesArea" class="note-images-area"></div>
+            </div>
+
+            <div class="paper-footer-line"></div>
+          </section>
+
+          <!-- CHECKLIST MODE -->
+          <section id="listsSection" class="hidden">
+            <div class="border-b-[1.5px] border-[#a8a29e]">
+              <input
+                id="listTitleInput"
+                type="text"
+                class="note-title-input !border-b-0"
+                autocomplete="off"
+              />
+            </div>
+
+            <div id="todoContainer" class="ruled-lines">
+              <div id="todoItemsWrapper"></div>
+
+              <div class="todo-row">
+                <span class="todo-checkbox opacity-50" aria-hidden="true"></span>
+                <textarea
+                  id="newTodoInput"
+                  rows="1"
+                  wrap="soft"
+                  class="todo-textarea"
+                  dir="rtl"
+                ></textarea>
+                <button type="button" id="addTodoBtn" title="+"
+                  class="inline-flex items-center justify-center w-7 h-8 text-stone-600 hover:text-stone-900 transition">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="paper-footer-line"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'fridge_notebook_v3';
+      const TONES = ['tone-yellow', 'tone-cream', 'tone-blue', 'tone-green', 'tone-pink', 'tone-violet'];
+      const MAGNETS = ['mag-red', 'mag-blue', 'mag-green', 'mag-amber', 'mag-purple', 'mag-slate'];
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveState(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch {
+          // Ignore quota errors so editing remains responsive
+        }
+      }
+
+      function autoGrow(el, minH = 32) {
+        if (!el) return;
+        el.scrollLeft = 0;
+        el.style.height = 'auto';
+        el.style.height = Math.max(el.scrollHeight, minH) + 'px';
+      }
+
+      function keepOrigin(el) {
+        if (el) el.scrollLeft = 0;
+      }
+
+      function renderSpiralRings() {
+        const col = document.getElementById('spiralColumn');
+        if (!col) return;
+        const h = col.clientHeight || 600;
+        const count = Math.max(12, Math.floor(h / 34));
+        col.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const unit = document.createElement('div');
+          unit.className = 'spiral-unit';
+          unit.innerHTML = `
+            <span class="spiral-hole"></span>
+            <span class="spiral-wire">
+              <span class="wire-strand"></span>
+              <span class="wire-strand"></span>
+            </span>
+          `;
+          col.appendChild(unit);
+        }
+      }
+
+      let items = loadState();
+      let activeId = null;
+      let activeType = 'note';
+      let isNewDraft = false;
+      let draftFormat = { bold: false, italic: false, underline: false };
+      let draftImages = [];
+
+      const fridgeView = document.getElementById('fridgeView');
+      const fridgeBoard = document.getElementById('fridgeBoard');
+      const fridgeDock = document.getElementById('fridgeDock');
+      const notebookView = document.getElementById('notebookView');
+      const notesSection = document.getElementById('notesSection');
+      const listsSection = document.getElementById('listsSection');
+
+      const noteTitle = document.getElementById('noteTitle');
+      const noteTextarea = document.getElementById('noteTextarea');
+      const noteImagesArea = document.getElementById('noteImagesArea');
+      const btnBold = document.getElementById('btnBold');
+      const btnItalic = document.getElementById('btnItalic');
+      const btnUnderline = document.getElementById('btnUnderline');
+      const btnClearFmt = document.getElementById('btnClearFmt');
+
+      const listTitleInput = document.getElementById('listTitleInput');
+      const todoItemsWrapper = document.getElementById('todoItemsWrapper');
+      const newTodoInput = document.getElementById('newTodoInput');
+
+      function applyFormatUI() {
+        noteTextarea.classList.toggle('fmt-bold', !!draftFormat.bold);
+        noteTextarea.classList.toggle('fmt-italic', !!draftFormat.italic);
+        noteTextarea.classList.toggle('fmt-underline', !!draftFormat.underline);
+        btnBold.classList.toggle('active', !!draftFormat.bold);
+        btnItalic.classList.toggle('active', !!draftFormat.italic);
+        btnUnderline.classList.toggle('active', !!draftFormat.underline);
+      }
+
+      function renderDraftImages() {
+        noteImagesArea.innerHTML = '';
+        draftImages.forEach((src, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'img-wrap';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'img-remove-btn';
+          rm.textContent = '×';
+          rm.addEventListener('click', () => {
+            draftImages.splice(idx, 1);
+            renderDraftImages();
+            renderSpiralRings();
+          });
+          wrap.appendChild(img);
+          wrap.appendChild(rm);
+          noteImagesArea.appendChild(wrap);
+        });
+      }
+
+      function showFridge() {
+        notebookView.classList.add('hidden');
+        fridgeView.classList.remove('hidden');
+        fridgeDock.classList.remove('hidden');
+        renderFridgeBoard();
+      }
+
+      function showNotebook(mode) {
+        activeType = mode;
+        fridgeView.classList.add('hidden');
+        fridgeDock.classList.add('hidden');
+        notebookView.classList.remove('hidden');
+        notesSection.classList.toggle('hidden', mode !== 'note');
+        listsSection.classList.toggle('hidden', mode !== 'list');
+        requestAnimationFrame(() => {
+          renderSpiralRings();
+          if (mode === 'note') {
+            autoGrow(noteTextarea, 320);
+          } else {
+            autoGrow(newTodoInput, 32);
+          }
+        });
+      }
+
+      function renderFridgeBoard() {
+        fridgeBoard.innerHTML = '';
+
+        items.forEach((item, idx) => {
+          const tone = item.tone || TONES[idx % TONES.length];
+          const magnetTone = item.magnet || MAGNETS[idx % MAGNETS.length];
+
+          const card = document.createElement('article');
+          card.className = `pin-card ${tone}`;
+
+          const mag = document.createElement('span');
+          mag.className = `pin-magnet ${magnetTone}`;
+          card.appendChild(mag);
+
+          if (item.title) {
+            const title = document.createElement('div');
+            title.className = 'text-xs font-bold text-stone-800 mb-1.5 break-words';
+            title.textContent = item.title;
+            card.appendChild(title);
+          }
+
+          if (item.type === 'note') {
+            const body = document.createElement('div');
+            body.className = 'text-xs leading-5 text-stone-700 flex-1 whitespace-pre-wrap break-words';
+            if (item.bold) body.style.fontWeight = '700';
+            if (item.italic) body.style.fontStyle = 'italic';
+            if (item.underline) body.style.textDecoration = 'underline';
+            body.textContent = item.text || '';
+            card.appendChild(body);
+
+            if (Array.isArray(item.images) && item.images.length) {
+              const img = document.createElement('img');
+              img.src = item.images[0];
+              img.alt = '';
+              img.className = 'mt-2 w-full max-h-48 object-cover rounded-md';
+              card.appendChild(img);
+            }
+          } else {
+            const boxWrap = document.createElement('div');
+            boxWrap.className = 'flex flex-col gap-2 flex-1';
+
+            (item.items || []).forEach(todo => {
+              const row = document.createElement('div');
+              row.className = 'flex items-start gap-2 text-xs leading-5 text-stone-700 cursor-pointer';
+
+              const box = document.createElement('button');
+              box.type = 'button';
+              box.className = `pin-task-box ${todo.done ? 'checked' : ''}`;
+              box.innerHTML = todo.done
+                ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                : '';
+
+              const txt = document.createElement('span');
+              txt.className = `pin-task-text ${todo.done ? 'done' : ''}`;
+              txt.textContent = todo.text || '';
+
+              const toggleTodo = e => {
+                e.stopPropagation();
+                todo.done = !todo.done;
+                saveState(items);
+                renderFridgeBoard();
+              };
+
+              box.addEventListener('click', toggleTodo);
+              row.addEventListener('click', toggleTodo);
+
+              row.appendChild(box);
+              row.appendChild(txt);
+              boxWrap.appendChild(row);
+            });
+
+            card.appendChild(boxWrap);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center justify-start gap-2 mt-3 pt-2 border-t border-black/10';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-2.5 py-1 rounded bg-white/80 text-[11px] font-medium text-stone-800 hover:bg-white';
+          editBtn.textContent = 'ویرایش';
+          editBtn.addEventListener('click', () => {
+            if (item.type === 'note') openNoteEditor(item.id, false);
+            else openListEditor(item.id, false);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2.5 py-1 rounded bg-white/80 text-[11px] font-medium text-red-600 hover:bg-white';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', () => {
+            items = items.filter(x => x.id !== item.id);
+            saveState(items);
+            renderFridgeBoard();
+          });
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          card.appendChild(actions);
+
+          fridgeBoard.appendChild(card);
+        });
+      }
+
+      function openNoteEditor(id, isNew) {
+        const note = items.find(x => x.id === id);
+        if (!note) return;
+        activeId = id;
+        isNewDraft = isNew;
+        noteTitle.value = note.title || '';
+        noteTextarea.value = note.text || '';
+        draftFormat = {
+          bold: !!note.bold,
+          italic: !!note.italic,
+          underline: !!note.underline,
+        };
+        draftImages = Array.isArray(note.images) ? [...note.images] : [];
+        applyFormatUI();
+        renderDraftImages();
+        showNotebook('note');
+        setTimeout(() => {
+          autoGrow(noteTextarea, 320);
+          noteTextarea.focus();
+        }, 40);
+      }
+
+      function openListEditor(id, isNew) {
+        const list = items.find(x => x.id === id);
+        if (!list) return;
+        activeId = id;
+        isNewDraft = isNew;
+        listTitleInput.value = list.title || '';
+        newTodoInput.value = '';
+        renderActiveListItems();
+        showNotebook('list');
+        setTimeout(() => {
+          autoGrow(newTodoInput, 32);
+          newTodoInput.focus();
+        }, 40);
+      }
+
+      function getActiveList() {
+        return items.find(x => x.id === activeId && x.type === 'list');
+      }
+
+      function renderActiveListItems() {
+        const list = getActiveList();
+        if (!list) return;
+        todoItemsWrapper.innerHTML = '';
+
+        (list.items || []).forEach(todo => {
+          const row = document.createElement('div');
+          row.className = `todo-row ${todo.done ? 'done' : ''}`;
+
+          const box = document.createElement('button');
+          box.type = 'button';
+          box.className = 'todo-checkbox';
+          box.setAttribute('aria-pressed', todo.done ? 'true' : 'false');
+          box.innerHTML = todo.done
+            ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+            : '';
+          box.addEventListener('click', e => {
+            e.stopPropagation();
+            todo.done = !todo.done;
+            saveState(items);
+            renderActiveListItems();
+          });
+
+          const ta = document.createElement('textarea');
+          ta.rows = 1;
+          ta.setAttribute('wrap', 'soft');
+          ta.setAttribute('dir', 'rtl');
+          ta.className = 'todo-textarea';
+          ta.value = todo.text || '';
+          ta.addEventListener('input', () => {
+            todo.text = ta.value;
+            autoGrow(ta, 32);
+            saveState(items);
+          });
+          ta.addEventListener('keyup', () => keepOrigin(ta));
+          ta.addEventListener('compositionupdate', () => keepOrigin(ta));
+          ta.addEventListener('compositionend', () => {
+            autoGrow(ta, 32);
+            keepOrigin(ta);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'todo-action-btn';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', () => {
+            list.items = list.items.filter(t => t.id !== todo.id);
+            saveState(items);
+            renderActiveListItems();
+          });
+
+          row.appendChild(box);
+          row.appendChild(ta);
+          row.appendChild(delBtn);
+          todoItemsWrapper.appendChild(row);
+          autoGrow(ta, 32);
+        });
+      }
+
+      function addTodoItem() {
+        const val = newTodoInput.value.trim();
+        if (!val) return;
+        const list = getActiveList();
+        if (!list) return;
+        list.items.push({ id: uid(), text: val, done: false });
+        newTodoInput.value = '';
+        autoGrow(newTodoInput, 32);
+        saveState(items);
+        renderActiveListItems();
+        newTodoInput.focus();
+      }
+
+      document.getElementById('createNoteBtn').addEventListener('click', () => {
+        const idx = items.length;
+        const draft = {
+          id: uid(),
+          type: 'note',
+          title: '',
+          text: '',
+          bold: false,
+          italic: false,
+          underline: false,
+          images: [],
+          tone: TONES[idx % TONES.length],
+          magnet: MAGNETS[idx % MAGNETS.length],
+        };
+        items.unshift(draft);
+        openNoteEditor(draft.id, true);
+      });
+
+      document.getElementById('createListBtn').addEventListener('click', () => {
+        const idx = items.length;
+        const draft = {
+          id: uid(),
+          type: 'list',
+          title: '',
+          items: [],
+          tone: TONES[idx % TONES.length],
+          magnet: MAGNETS[idx % MAGNETS.length],
+        };
+        items.unshift(draft);
+        openListEditor(draft.id, true);
+      });
+
+      document.getElementById('backToFridgeBtn').addEventListener('click', () => {
+        if (isNewDraft) {
+          items = items.filter(x => x.id !== activeId);
+        }
+        isNewDraft = false;
+        showFridge();
+      });
+
+      document.getElementById('saveAndBackBtn').addEventListener('click', () => {
+        const record = items.find(x => x.id === activeId);
+        if (record) {
+          if (record.type === 'note') {
+            record.title = noteTitle.value.trim();
+            record.text = noteTextarea.value;
+            record.bold = draftFormat.bold;
+            record.italic = draftFormat.italic;
+            record.underline = draftFormat.underline;
+            record.images = [...draftImages];
+          } else {
+            record.title = listTitleInput.value.trim();
+          }
+          saveState(items);
+        }
+        isNewDraft = false;
+        showFridge();
+      });
+
+      btnBold.addEventListener('click', () => {
+        draftFormat.bold = !draftFormat.bold;
+        applyFormatUI();
+        noteTextarea.focus();
+      });
+
+      btnItalic.addEventListener('click', () => {
+        draftFormat.italic = !draftFormat.italic;
+        applyFormatUI();
+        noteTextarea.focus();
+      });
+
+      btnUnderline.addEventListener('click', () => {
+        draftFormat.underline = !draftFormat.underline;
+        applyFormatUI();
+        noteTextarea.focus();
+      });
+
+      btnClearFmt.addEventListener('click', () => {
+        draftFormat = { bold: false, italic: false, underline: false };
+        applyFormatUI();
+        noteTextarea.focus();
+      });
+
+      const imageInput = document.getElementById('imageInput');
+      document.getElementById('addImageBtn').addEventListener('click', () => imageInput.click());
+      imageInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          draftImages.push(ev.target.result);
+          renderDraftImages();
+          renderSpiralRings();
+          imageInput.value = '';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      noteTextarea.addEventListener('input', () => {
+        autoGrow(noteTextarea, 320);
+        keepOrigin(noteTextarea);
+      });
+      noteTextarea.addEventListener('keyup', () => keepOrigin(noteTextarea));
+      noteTextarea.addEventListener('compositionupdate', () => keepOrigin(noteTextarea));
+      noteTextarea.addEventListener('compositionend', () => {
+        autoGrow(noteTextarea, 320);
+        keepOrigin(noteTextarea);
+      });
+
+      newTodoInput.addEventListener('input', () => {
+        autoGrow(newTodoInput, 32);
+        keepOrigin(newTodoInput);
+      });
+      newTodoInput.addEventListener('keyup', () => keepOrigin(newTodoInput));
+      newTodoInput.addEventListener('compositionupdate', () => keepOrigin(newTodoInput));
+      newTodoInput.addEventListener('compositionend', () => {
+        autoGrow(newTodoInput, 32);
+        keepOrigin(newTodoInput);
+      });
+      newTodoInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTodoItem();
+        }
+      });
+
+      document.getElementById('addTodoBtn').addEventListener('click', addTodoItem);
+
+      window.addEventListener('resize', () => {
+        if (!notebookView.classList.contains('hidden')) {
+          renderSpiralRings();
+          if (!notesSection.classList.contains('hidden')) autoGrow(noteTextarea, 320);
+        }
+      });
+
+      showFridge();
+    })();
+  </script>
+</body>
+</html>
+```
