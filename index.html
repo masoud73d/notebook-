@@ -957,6 +957,7 @@
         if (!list) return;
         activeId = id;
         isNewDraft = isNew;
+        if (!Array.isArray(list.items)) list.items = [];
         listTitleInput.value = list.title || '';
         newTodoInput.value = '';
         renderActiveListItems();
@@ -985,9 +986,10 @@
       function renderActiveListItems() {
         const list = getActiveList();
         if (!list) return;
+        if (!Array.isArray(list.items)) list.items = [];
         todoItemsWrapper.innerHTML = '';
 
-        (list.items || []).forEach(todo => {
+        list.items.forEach(todo => {
           const row = document.createElement('div');
           row.className = `todo-row ${todo.done ? 'done' : ''}`;
 
@@ -1083,15 +1085,20 @@
           magnet: MAGNETS[idx % MAGNETS.length],
         };
         items.unshift(draft);
+        saveState(items);
         openListEditor(draft.id, true);
       });
 
       document.getElementById('backToFridgeBtn').addEventListener('click', () => {
         if (activeType === 'note') {
           saveActiveNoteDraft();
-        } else if (isNewDraft) {
-          items = items.filter(x => x.id !== activeId);
-          saveState(items);
+        } else {
+          const list = getActiveList();
+          if (list) {
+            list.title = listTitleInput.value.trim();
+            if (!Array.isArray(list.items)) list.items = [];
+            saveState(items);
+          }
         }
         isNewDraft = false;
         showFridge();
@@ -1169,6 +1176,14 @@
       noteTextarea.addEventListener('compositionend', () => {
         autoGrow(noteTextarea, 320);
         keepOrigin(noteTextarea);
+      });
+
+      listTitleInput.addEventListener('input', () => {
+        const list = getActiveList();
+        if (list) {
+          list.title = listTitleInput.value;
+          saveState(items);
+        }
       });
 
       newTodoInput.addEventListener('input', () => {
