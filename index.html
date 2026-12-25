@@ -670,6 +670,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'fridge_notebook_v3';
+      const INTRO_PIN_KEY = 'fridge_notebook_intro_pin_v1';
       const TONES = ['tone-yellow', 'tone-cream', 'tone-blue', 'tone-green', 'tone-pink', 'tone-violet'];
       const MAGNETS = ['mag-red', 'mag-blue', 'mag-green', 'mag-amber', 'mag-purple', 'mag-slate'];
 
@@ -678,15 +679,10 @@
       }
 
       let storageLoadFailed = false;
-      let isFirstLaunch = false;
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw === null) {
-            isFirstLaunch = true;
-            return [];
-          }
-          const parsed = JSON.parse(raw);
+          const parsed = raw === null ? [] : JSON.parse(raw);
           if (!Array.isArray(parsed)) {
             storageLoadFailed = true;
             return [];
@@ -763,24 +759,30 @@
 
       let items = loadState();
 
-      // First visit only: pin one completely blank note so the fridge-board
-      // metaphor is immediately clear. A saved empty array means the user
-      // intentionally removed everything, so never recreate it on later visits.
-      if (isFirstLaunch && !storageLoadFailed) {
-        const firstPaper = {
-          id: uid(),
-          type: 'note',
-          title: '',
-          text: '',
-          bold: false,
-          italic: false,
-          underline: false,
-          images: [],
-          tone: TONES[0],
-          magnet: MAGNETS[0],
-        };
-        items.unshift(firstPaper);
-        saveState(items);
+      // One-time onboarding for both new installs and existing users after
+      // this update. The separate marker prevents recreating the paper after
+      // the user deletes it; never run when stored data could not be read.
+      if (!storageLoadFailed) {
+        try {
+          if (localStorage.getItem(INTRO_PIN_KEY) !== '1') {
+            const firstPaper = {
+              id: uid(),
+              type: 'note',
+              title: '',
+              text: '',
+              bold: false,
+              italic: false,
+              underline: false,
+              images: [],
+              tone: TONES[0],
+              magnet: MAGNETS[0],
+            };
+            items.unshift(firstPaper);
+            if (saveState(items)) localStorage.setItem(INTRO_PIN_KEY, '1');
+          }
+        } catch (error) {
+          console.error('Notebook onboarding pin failed:', error);
+        }
       }
 
       let activeId = null;
