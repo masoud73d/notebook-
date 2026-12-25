@@ -263,6 +263,19 @@
       padding: 0 8px 8px;
     }
 
+    /* Keep save/back controls visible while the mobile keyboard is open. */
+    .editor-actions {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 4px 0 6px;
+      margin-top: 0;
+      background: linear-gradient(180deg, #eceff3 0%, #e1e5eb 100%);
+      isolation: isolate;
+    }
+
     .editor-view.hidden {
       display: none !important;
     }
@@ -653,7 +666,7 @@
 
     <!-- VIEW 2: SPIRAL LINED NOTEBOOK -->
     <div id="notebookView" class="editor-view hidden">
-      <div class="w-full mb-2 flex items-center justify-between gap-2">
+      <div class="editor-actions w-full mb-2 flex items-center justify-between gap-2">
         <button id="saveAndBackBtn" type="button"
           class="inline-flex items-center gap-1 px-3.5 h-9 rounded-xl bg-stone-800 text-white text-xs font-medium whitespace-nowrap shadow-sm active:scale-95 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -879,6 +892,8 @@
 
       function showNotebook(mode) {
         activeType = mode;
+        // Always open the editor at the top; do not inherit the previous page scroll.
+        window.scrollTo(0, 0);
         fridgeView.classList.add('hidden');
         fridgeDock.classList.add('hidden');
         notebookView.classList.remove('hidden');
@@ -1015,7 +1030,7 @@
         showNotebook('note');
         setTimeout(() => {
           autoGrow(noteTextarea, 320);
-          noteTextarea.focus();
+          noteTextarea.focus({ preventScroll: true });
         }, 40);
       }
 
@@ -1030,7 +1045,7 @@
         showNotebook('list');
         setTimeout(() => {
           autoGrow(newTodoInput, 32);
-          newTodoInput.focus();
+          newTodoInput.focus({ preventScroll: true });
         }, 40);
       }
 
