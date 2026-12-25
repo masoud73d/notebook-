@@ -876,6 +876,7 @@
             draftImages.splice(idx, 1);
             renderDraftImages();
             renderSpiralRings();
+            saveActiveNoteDraft();
           });
           wrap.appendChild(img);
           wrap.appendChild(rm);
@@ -1053,6 +1054,17 @@
         return items.find(x => x.id === activeId && x.type === 'list');
       }
 
+      function saveActiveNoteDraft() {
+        const record = items.find(x => x.id === activeId && x.type === 'note');
+        if (!record) return;
+        record.text = noteTextarea.value;
+        record.bold = !!draftFormat.bold;
+        record.italic = !!draftFormat.italic;
+        record.underline = !!draftFormat.underline;
+        record.images = [...draftImages];
+        saveState(items);
+      }
+
       function renderActiveListItems() {
         const list = getActiveList();
         if (!list) return;
@@ -1158,8 +1170,11 @@
       });
 
       document.getElementById('backToFridgeBtn').addEventListener('click', () => {
-        if (isNewDraft) {
+        if (activeType === 'note') {
+          saveActiveNoteDraft();
+        } else if (isNewDraft) {
           items = items.filter(x => x.id !== activeId);
+          saveState(items);
         }
         isNewDraft = false;
         showFridge();
@@ -1186,24 +1201,28 @@
       btnBold.addEventListener('click', () => {
         draftFormat.bold = !draftFormat.bold;
         applyFormatUI();
+        saveActiveNoteDraft();
         noteTextarea.focus();
       });
 
       btnItalic.addEventListener('click', () => {
         draftFormat.italic = !draftFormat.italic;
         applyFormatUI();
+        saveActiveNoteDraft();
         noteTextarea.focus();
       });
 
       btnUnderline.addEventListener('click', () => {
         draftFormat.underline = !draftFormat.underline;
         applyFormatUI();
+        saveActiveNoteDraft();
         noteTextarea.focus();
       });
 
       btnClearFmt.addEventListener('click', () => {
         draftFormat = { bold: false, italic: false, underline: false };
         applyFormatUI();
+        saveActiveNoteDraft();
         noteTextarea.focus();
       });
 
@@ -1217,6 +1236,7 @@
           draftImages.push(ev.target.result);
           renderDraftImages();
           renderSpiralRings();
+          saveActiveNoteDraft();
           imageInput.value = '';
         };
         reader.readAsDataURL(file);
@@ -1225,6 +1245,7 @@
       noteTextarea.addEventListener('input', () => {
         autoGrow(noteTextarea, 320);
         keepOrigin(noteTextarea);
+        saveActiveNoteDraft();
       });
       noteTextarea.addEventListener('keyup', () => keepOrigin(noteTextarea));
       noteTextarea.addEventListener('compositionupdate', () => keepOrigin(noteTextarea));
