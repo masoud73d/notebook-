@@ -1280,6 +1280,45 @@
         }
       });
 
+      // Native Android Back bridge: close the editor first, preserving the current draft.
+      function handleAndroidBack() {
+        if (notebookView.classList.contains('hidden')) return false;
+        if (activeType === 'note') {
+          saveActiveNoteDraft();
+        } else {
+          const list = getActiveList();
+          if (list) {
+            list.title = listTitleInput.value.trim();
+            saveState(items);
+          }
+        }
+        isNewDraft = false;
+        showFridge();
+        return true;
+      }
+
+      // MainActivity calls this hook before closing the containing library overlay.
+      window.__libraryHandleAndroidBack = handleAndroidBack;
+
+      // Cross-origin iframe fallback used by the library's Android Back bridge.
+      window.addEventListener('message', event => {
+        if (!event.data || event.data.type !== 'LIBRARY_ANDROID_BACK') return;
+        const handled = handleAndroidBack();
+        try {
+          window.parent.postMessage({ type: 'LIBRARY_ANDROID_BACK_RESULT', handled }, '*');
+          if (handled) window.parent.postMessage({ type: 'LIBRARY_ANDROID_BACK_HANDLED' }, '*');
+        } catch (e) {}
+      });
+
+      // Escape mirrors the physical Back action when a hardware keyboard is attached.
+      window.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        if (handleAndroidBack()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      });
+
       showFridge();
     })();
   </script>
