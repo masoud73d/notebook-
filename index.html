@@ -819,6 +819,9 @@
 
           const card = document.createElement('article');
           card.className = `pin-card ${tone}`;
+          card.tabIndex = 0;
+          card.setAttribute('role', 'group');
+          card.setAttribute('aria-label', item.type === 'note' ? 'باز کردن یادداشت' : 'باز کردن فهرست');
 
           const mag = document.createElement('span');
           mag.className = `pin-magnet ${magnetTone}`;
@@ -909,6 +912,20 @@
           actions.appendChild(editBtn);
           actions.appendChild(delBtn);
           card.appendChild(actions);
+
+          // Open the whole pinned paper with a tap; keep its action buttons independent.
+          card.addEventListener('click', event => {
+            if (event.target.closest('button')) return;
+            if (item.type === 'note') openNoteEditor(item.id, false);
+            else openListEditor(item.id, false);
+          });
+          card.addEventListener('keydown', event => {
+            if ((event.key === 'Enter' || event.key === ' ') && event.target === card) {
+              event.preventDefault();
+              if (item.type === 'note') openNoteEditor(item.id, false);
+              else openListEditor(item.id, false);
+            }
+          });
 
           fridgeBoard.appendChild(card);
         });
