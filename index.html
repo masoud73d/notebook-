@@ -678,10 +678,15 @@
       }
 
       let storageLoadFailed = false;
+      let isFirstLaunch = false;
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
+          if (raw === null) {
+            isFirstLaunch = true;
+            return [];
+          }
+          const parsed = JSON.parse(raw);
           if (!Array.isArray(parsed)) {
             storageLoadFailed = true;
             return [];
@@ -757,6 +762,27 @@
       }
 
       let items = loadState();
+
+      // First visit only: pin one completely blank note so the fridge-board
+      // metaphor is immediately clear. A saved empty array means the user
+      // intentionally removed everything, so never recreate it on later visits.
+      if (isFirstLaunch && !storageLoadFailed) {
+        const firstPaper = {
+          id: uid(),
+          type: 'note',
+          title: '',
+          text: '',
+          bold: false,
+          italic: false,
+          underline: false,
+          images: [],
+          tone: TONES[0],
+          magnet: MAGNETS[0],
+        };
+        items.unshift(firstPaper);
+        saveState(items);
+      }
+
       let activeId = null;
       let activeType = 'note';
       let isNewDraft = false;
