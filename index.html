@@ -959,7 +959,8 @@
         isNewDraft = isNew;
         if (!Array.isArray(list.items)) list.items = [];
         listTitleInput.value = list.title || '';
-        newTodoInput.value = '';
+        // Restore an unfinished item if the editor was interrupted.
+        newTodoInput.value = typeof list.draftText === 'string' ? list.draftText : '';
         renderActiveListItems();
         showNotebook('list');
         setTimeout(() => {
@@ -983,9 +984,10 @@
         const pendingText = newTodoInput.value.trim();
         if (pendingText) {
           list.items.push({ id: uid(), text: pendingText, done: false });
-          newTodoInput.value = '';
-          autoGrow(newTodoInput, 32);
         }
+        list.draftText = '';
+        newTodoInput.value = '';
+        autoGrow(newTodoInput, 32);
         saveState(items);
       }
 
@@ -1066,6 +1068,7 @@
         const list = getActiveList();
         if (!list) return;
         list.items.push({ id: uid(), text: val, done: false });
+        list.draftText = '';
         newTodoInput.value = '';
         autoGrow(newTodoInput, 32);
         saveState(items);
@@ -1201,6 +1204,13 @@
       newTodoInput.addEventListener('input', () => {
         autoGrow(newTodoInput, 32);
         keepOrigin(newTodoInput);
+        const list = getActiveList();
+        if (list) {
+          // Persist the in-progress line without turning it into a checklist
+          // item until the user adds it or leaves the editor.
+          list.draftText = newTodoInput.value;
+          saveState(items);
+        }
       });
       newTodoInput.addEventListener('keyup', () => keepOrigin(newTodoInput));
       newTodoInput.addEventListener('compositionupdate', () => keepOrigin(newTodoInput));
